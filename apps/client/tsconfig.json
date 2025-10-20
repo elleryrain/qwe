@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "lib": ["es6", "esnext", "DOM"],
+    "module": "es2015",
+    "moduleResolution": "node",
+    "target": "esnext",
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "removeComments": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "preserveConstEnums": true,
+    "noImplicitAny": true,
+    "sourceMap": false,
+    "baseUrl": ".",
+    "typeRoots": [
+      "../../node_modules/@types",
+      "../../node_modules/@ragempcommunity"
+    ],
+    "paths": {
+      "@events": ["../frontend/src/shared/events"],
+      "@events/*": ["../frontend/src/shared/events/*"],
+      "@eventsType": ["../frontend/src/shared/types"],
+      "@eventsType/*": ["../frontend/src/shared/types/*"],
+      "@cefDispatcher": ["../frontend/src/shared/events"],
+      "@cefDispatcher/*": ["../frontend/src/shared/events/*"],
+      "@client/*": ["./src/*"],
+      "@shared/*": ["../shared/*"]
+    },
+    "types": ["types-client"],
+    "jsx": "react"
+  }
+}

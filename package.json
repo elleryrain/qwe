@@ -1,0 +1,35 @@
+{
+  "devDependencies": {
+    "@ragempcommunity/types-client": "^2.1.9",
+    "@ragempcommunity/types-server": "^2.1.9",
+    "@types/node": "^24.7.2"
+  },
+  "name": "vrussia-rage-mp",
+  "version": "1.0.0",
+  "main": "index.js",
+  "private": "true",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "start": "ragemp-server"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "cross-env": "^10.1.0",
+    "parcel": "^2.16.0",
+    "parcel-bundler": "^1.12.5",
+    "turbo": "^2.5.8",
+    "typescript": "^5.9.3"
+  },
+  "workspaces": [
+    "apps/*",
+    "shared"
+  ],
+  "packageManager": "yarn@1.22.22"
+}
+

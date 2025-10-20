@@ -1,0 +1,7 @@
+node_modules
+client_packages
+dotnet
+.cache
+packages
+.turbo
+temp
