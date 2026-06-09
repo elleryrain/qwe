@@ -1,0 +1,16 @@
+export const EControlActions = {
+  charEdit: 'charEdit',
+  inventory: 'inventory',
+  chat: 'chat',
+  dialog: 'dialog',
+  shop: 'shop',
+  trade: 'trade',
+  mobile: 'mobile',
+  bank: 'bank',
+  radialMenu: 'radialMenu',
+  game: 'game',
+  auto_schoole: 'auto_schoole',
+  job: 'job',
+  phonecall: 'phonecall',
+  specMenu: 'specMenu',
+};

@@ -1,0 +1,15 @@
+export enum WindowNames {
+  chat,
+  inventory,
+  mobile,
+  fraction,
+  organization,
+  dashboard,
+  dialog,
+  businessManager,
+  shop,
+  autuShop,
+  specMenu,
+  adminPanel,
+  document,
+}

@@ -1,0 +1,46 @@
+{
+  "compilerOptions": {
+    "lib": ["es5", "es6", "esnext", "es2015"],
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "target": "es2015",
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "removeComments": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "preserveConstEnums": true,
+    "noImplicitAny": true,
+    "sourceMap": false,
+    "baseUrl": ".",
+    "paths": {
+      "@events": ["../frontend/src/shared/events"],
+      "@events/*": ["../frontend/src/shared/events/*"],
+      "@eventsType": ["../frontend/src/shared/types"],
+      "@eventsType/*": ["../frontend/src/shared/types/*"],
+      "@cefDispatcher": ["../frontend/src/shared/events"],
+      "@cefDispatcher/*": ["../frontend/src/shared/events/*"],
+      "@server/*": ["../gameserver/src/*"],
+      "@shared/*": ["./*"],
+      "@messages/*": ["../messages/*"]
+    },
+    "typeRoots": [
+      "node_modules/@types",
+      "../../node_modules/@types",
+      "../../node_modules/@ragempcommunity"
+    ],
+    "types": ["node", "types-server"],
+    "jsx": "react",
+
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "declaration": true,
+    "declarationMap": true,
+    "noEmit": false,
+    "outDir": "./dist"
+  },
+
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}

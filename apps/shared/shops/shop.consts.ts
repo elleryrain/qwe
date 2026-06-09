@@ -1,0 +1,33 @@
+export const ShopCategories = {
+  all: 'all',
+  eat: 'eat',
+  drinks: 'drinks',
+  products: 'products',
+  electro: 'electro',
+  tools: 'tools',
+  shotguns: 'shotguns',
+  rifles: 'rifles',
+  amo: 'amo',
+  business: 'business',
+  weapons: 'weapons',
+  pistol: 'pistol',
+  assault_rifle: 'assault_rifle',
+  other: 'other',
+};
+
+export const ShopCategoriesNames = {
+  all: 'Всё',
+  eat: 'Еда',
+  drinks: 'Напитки',
+  products: 'Продукты',
+  electro: 'Электроника',
+  tools: 'Инструменты',
+  shotguns: 'Дробовики',
+  rifles: 'Винтовки',
+  amo: 'Патроны',
+  business: 'Бизнес',
+  weapons: 'Оружие',
+  pistol: 'Пистолеты',
+  assault_rifle: 'Автоматы',
+  other: 'Прочее',
+};

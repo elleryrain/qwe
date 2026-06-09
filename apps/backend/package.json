@@ -1,0 +1,21 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "tsx ./src/index.ts",
+    "dev": "node esbuild.config.cjs"
+  },
+  "dependencies": {
+    "nats": "^2.29.3",
+    "pg": "^8.16.3",
+    "reflect-metadata": "^0.2.2",
+    "tsx": "^4.20.6",
+    "typeorm": "^0.3.27",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0"
+  }
+}

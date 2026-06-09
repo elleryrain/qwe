@@ -25,28 +25,8 @@ class RPCServiceClient {
   private debugMode: boolean = false;
 
   private initializeEvents(): void {
-    // mp.events.add(RpcEvents.request, this.handleRequest.bind(this));
-    // mp.events.add(RpcEvents.response, this.handleResponse.bind(this));
-    mp.events.add({
-      [RpcEvents.request]: this.handleRequest.bind(this),
-      [RpcEvents.response]: this.handleResponse.bind(this),
-      cefDispatchRpc: async (eventName, rpcTimeout, payload) => {
-        mp.console.logInfo("cefDispatchRpc: eventName" + eventName);
-        mp.console.logInfo("cefDispatchRpc: rpcTimeout" + rpcTimeout);
-        mp.console.logInfo("cefDispatchRpc: payload" + payload);
-        return await new Promise<any>((resolve, reject) => {
-          if (rpcTimeout) {
-            setTimeout(() => {
-              resolve(null);
-            }, rpcTimeout);
-          }
-          mp.console.logInfo("cefDispatchRpc: eventName" + eventName);
-          mp.console.logInfo("cefDispatchRpc: rpcTimeout" + rpcTimeout);
-          mp.console.logInfo("cefDispatchRpc: payload" + payload);
-          mainWebview.call(eventName, payload);
-        });
-      },
-    });
+    mp.events.add(RpcEvents.request, this.handleRequest.bind(this));
+    mp.events.add(RpcEvents.response, this.handleResponse.bind(this));
   }
 
   constructor(debugMode: boolean) {
@@ -119,15 +99,20 @@ class RPCServiceClient {
       const timeout = options.timeout || 10000;
       this.log(`Calling server procedure "${name}"`);
 
+      mp.events.callRemote(RpcEvents.request, id, name, args);
+
       if (options.noRet) {
-        mp.events.callRemote(RpcEvents.request, id, name, args);
         resolve(undefined);
         return;
       }
 
       const handeTimeout = setTimeout(() => {
         this.pendingRequests.delete(id);
-        reject(new Error("REQUEST_TIMEOUT"));
+        mp.console.logInfo(
+          `[RPCClient] RPC-call "${name}" timeout (${timeout} ms)`
+        );
+
+        resolve(undefined);
       }, timeout);
 
       this.pendingRequests.set(id, { resolve, reject, timeout: handeTimeout });

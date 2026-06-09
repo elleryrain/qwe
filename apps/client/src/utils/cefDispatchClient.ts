@@ -27,15 +27,19 @@ declare global {
  * @param eventName имя ивента для отправки данных
  */
 
-function cefDispatch<K extends CreatedOCD>(
-  eventName: K,
-  ...[payload]: K extends keyof CEFDispatchWithSelector
-    ? CEFDispatchWithSelector[K]["args"]["payload"]
-    : K extends Omit<keyof CreatedOCD, keyof CEFDispatchWithSelector>
-      ? [] | [undefined]
-      : never
-) {
-  if (mainWebview) mainWebview.call(eventName, payload);
+function cefDispatch(eventName: string, ...args: any[]): void {
+  mp.console.logInfo("Роутинг начался");
+  mp.console.logInfo(JSON.stringify(mainWebview));
+
+  const processedArgs = args.map((arg) =>
+    typeof arg === "object" && arg !== null ? JSON.stringify(arg) : arg
+  );
+
+  if (mainWebview) {
+    mainWebview.call(eventName, ...processedArgs);
+  } else {
+    mp.console.logInfo("mainWebview не инициализирован");
+  }
 }
 
 global.cefDispatchClient = cefDispatch;

@@ -4,6 +4,7 @@
   "main": "index.js",
   "license": "MIT",
   "dependencies": {
+    "esbuild-plugin-alias": "^0.2.1",
     "fast-glob": "^3.3.3"
   },
   "scripts": {

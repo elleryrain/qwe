@@ -5,7 +5,8 @@
   "stream-distance": 300.0,
   "announce": false,
   "csharp": "disabled",
-  "port": 22005,
-  "resources-compression-level": -9,
-  "allow-cef-debugging": true
+  "port": 10000,
+  "resources-compression-level": 0,
+  "allow-cef-debugging": true,
+  "disable-client-packages-ram-cache": true
 }

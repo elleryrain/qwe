@@ -4,12 +4,12 @@ const built = Object.assign(Object.create(Object.getPrototypeOf(mp)), mp, {
   onRpc(name: string, func: any) {
     clientRPC.register(name, func);
   },
-  emitRpc(
+  async emitRpc(
     name: string,
     args?: any,
     options?: { timeout?: number; noRet?: boolean }
   ) {
-    return clientRPC.callServer(name, args, options);
+    return await clientRPC.callServer(name, args, options);
   },
 });
 
